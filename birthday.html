@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prathamesh is Turning 3</title>
+  <style>
+   body {
+  margin: 0;
+  font-family: 'Comic Sans MS', cursive, sans-serif;
+  background: url("babu9.jpeg") no-repeat center center fixed;
+  background-size: cover;
+  overflow-x: hidden;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* Overlay effect */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.4); /* adjust opacity (0.3–0.6) */
+  z-index: -1;
+}
+
+
+h1 {
+  text-align: center;
+  font-size: 3rem;
+  color: #ff4081;   /* Pink */
+  margin: 15px 0;
+  animation: bounce 2s infinite;
+}
+
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+
+    /* Flexbox Layout */
+    .main-section {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      width: 100%;
+      height: calc(100vh - 100px);
+      padding: 10px;
+      box-sizing: border-box;
+    }
+
+    /* Slideshow */
+    .slideshow {
+      flex: 1;
+      min-width: 45%;
+      height: 100%;
+      border: 8px solid white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 0 30px rgba(0,0,0,0.3);
+      background: #fff;
+      margin: 5px;
+    }
+
+    .slides {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      transition: transform 1s ease-in-out;
+    }
+
+    .slides img {
+      width: 100%;
+      height: 100%;
+      object-fit: fit;
+      flex-shrink: 0;
+    }
+
+    /* Video Section */
+    .video-box {
+      flex: 1;
+      min-width: 45%;
+      height: 100%;
+      border: 8px solid white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 0 30px rgba(0,0,0,0.3);
+      margin: 5px;
+    }
+
+    .video-box video {
+      width: 100%;
+      height: 100%;
+      object-fit: fit;
+    }
+
+    /* Balloons */
+    .balloon {
+      position: absolute;
+      bottom: -150px;
+      width: 80px;
+      animation: float 12s infinite ease-in;
+      z-index: 1;
+    }
+    @keyframes float {
+      0% { transform: translateY(0) rotate(0); }
+      100% { transform: translateY(-120vh) rotate(360deg); }
+    }
+
+    /* Confetti */
+    .confetti {
+      position: fixed;
+      top: -10px;
+      width: 12px;
+      height: 20px;
+      animation: fall linear infinite;
+      z-index: 0;
+      opacity: 0.9;
+    }
+    @keyframes fall {
+      0% { transform: translateY(0) rotate(0); }
+      100% { transform: translateY(110vh) rotate(360deg); }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .main-section {
+        flex-direction: column;
+        height: auto;
+      }
+      .slideshow, .video-box {
+        min-width: 100%;
+        height: 250px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+   <!-- Confetti Generator -->
+  <script>
+    for(let i=0; i<60; i++){
+      let confetti = document.createElement("div");
+      confetti.className = "confetti";
+      confetti.style.left = Math.random() * 100 + "vw";
+      confetti.style.animationDuration = (3 + Math.random() * 5) + "s";
+      confetti.style.background = ["#ff4757","#ffa502","#2ed573","#1e90ff","#eccc68"][Math.floor(Math.random()*5)];
+      document.body.appendChild(confetti);
+    }
+  </script>
+
+<h1>🎈🎉 Hooray! 🎂 Our Little Champ <br>✨ Prathamesh is Turning 3 ✨ <br>🥳 Let's Celebrate! 🎁🎊</h1>
+
+  <div class="main-section">
+<div class="main-section">
+  <!-- Video -->
+  <div class="video-box">
+    <video controls autoplay muted loop>
+      <source src="babu.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+  </div>
+
+  <!-- Slideshow -->
+  <div class="slideshow">
+    <div class="slides" id="slides">
+      <img src="babu.jpeg" alt="Prathamesh">
+      <img src="babu1.jpeg" alt="Prathamesh">
+      <img src="babu2.jpeg" alt="Prathamesh">
+      <img src="babu3.jpeg" alt="Prathamesh">
+      <img src="babu4.jpeg" alt="Prathamesh">
+      <img src="babu5.jpeg" alt="Prathamesh">
+      <img src="babu6.jpeg" alt="Prathamesh">
+      <img src="babu7.jpeg" alt="Prathamesh">
+      <img src="babu8.jpeg" alt="Prathamesh">
+      <img src="babu10.jpeg" alt="Prathamesh">
+      <img src="babu11.jpeg" alt="Prathamesh">
+      <img src="babu12.jpeg" alt="Prathamesh">
+
+
+
+
+    </div>
+  </div>
+</div>
+
+   
+  <script>
+    // Sliding Image Slider
+    const slides = document.getElementById("slides");
+    const totalSlides = slides.children.length;
+    let index = 0;
+
+    function showSlides() {
+      index = (index + 1) % totalSlides;
+      slides.style.transform = `translateX(-${index * 100}%)`;
+    }
+    setInterval(showSlides, 3000);
+  </script>
+</body>
+</html>
